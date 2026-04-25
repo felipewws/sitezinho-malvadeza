@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+< lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberPUNKshield - Segurança Digital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0a0f1c;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #00f0ff;
+            font-size: 2.5em;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00f0ff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #aaa;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            background: #00f0ff;
+            color: black;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .card {
+            background: #111827;
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: #1f2937;
+        }
+
+        footer {
+            background: #020617;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<>
+
+<header>
+    <h1>CyberPUNKShield</h1>
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#ameaças">Ameaças</a>
+        <a href="#proteção">Proteção</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Proteja sua vida digital</h2>
+    <p>A cibersegurança começa com conhecimento.</p>
+    <button class="btn" onclick="alert('Fique seguro online! 🔒')">Saiba Mais</button>
+</section>
+
+<section id="sobre" class="section">
+    <h2>O que é Cibersegurança?</h2>
+    <p>
+        Cibersegurança é a prática de proteger sistemas, redes e dados contra ataques digitais.
+        Ela envolve tecnologias, processos e boas práticas para manter informações seguras.
+    </p>
+</section>
+
+<section id="ameaças" class="section">
+    <h2>Principais Ameaças</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Phishing</h3>
+            <p>Golpes que tentam roubar seus dados por e-mails ou mensagens falsas.</p>
+        </div>
+        <div class="card">
+            <h3>Malware</h3>
+            <p>Programas maliciosos que infectam seu computador.</p>
+        </div>
+        <div class="card">
+            <h3>Ransomware</h3>
+            <p>Sequestra seus dados e exige pagamento.</p>
+        </div>
+    </div>
+</section>
+
+<section id="proteção" class="section">
+    <h2>Como se proteger</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Senhas fortes</h3>
+            <p>Use combinações complexas e únicas.</p>
+        </div>
+        <div class="card">
+            <h3>Autenticação 2FA</h3>
+            <p>Adicione uma camada extra de segurança.</p>
+        </div>
+        <div class="card">
+            <h3>Atualizações</h3>
+            <p>Mantenha seus sistemas sempre atualizados.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>TUCANO LOUCO 2024| Segurança Digital</p>
+</footer>
+<section class="section">
+    <h2>🔍 Jogo: Isso é golpe?</h2>
+    <p id="pergunta">Carregando...</p>
+
+    <div style="margin-top:20px;">
+        <button class="btn" onclick="responder(true)">Seguro</button>
+        <button class="btn" onclick="responder(false)">Golpe</button>
+    </div>
+
+    <p id="feedback" style="margin-top:15px;"></p>
+    <p id="pontuacao"></p>
+</section>
+<script>
+const perguntas = [
+    {
+        texto: "Seu banco pediu sua senha por email.",
+        seguro: false
+    },
+    {
+        texto: "Site oficial com HTTPS pedindo login normal.",
+        seguro: true
+    },
+    {
+        texto: "Você ganhou um prêmio sem participar.",
+        seguro: false
+    },
+    {
+        texto: "Mensagem do WhatsApp pedindo código de verificação.",
+        seguro: false
+    },
+    {
+        texto: "Login no site oficial com autenticação 2FA.",
+        seguro: true
+    }
+];
+
+let atual = 0;
+let pontos = 0;
+
+function carregarPergunta() {
+    document.getElementById("pergunta").innerText = perguntas[atual].texto;
+    document.getElementById("feedback").innerText = "";
+}
+
+function responder(resposta) {
+    if (resposta === perguntas[atual].seguro) {
+        pontos++;
+        document.getElementById("feedback").innerText = "✅ Acertou!";
+    } else {
+        document.getElementById("feedback").innerText = "❌ Errou!";
+    }
+
+    atual++;
+
+    if (atual < perguntas.length) {
+        setTimeout(carregarPergunta, 1000);
+    } else {
+        document.getElementById("pergunta").innerText = "Fim do jogo!";
+        document.getElementById("pontuacao").innerText = "Pontuação: " + pontos + "/" + perguntas.length;
+    }
+}
+
+carregarPergunta();
+</script>
+Código Turbinado (HTML & CSS)
+
+HTML
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Hub de Ferramentas</title>
+    <style>
+        :root {
+            --primary: #00ff41; /* Verde Matrix/Terminal */
+            --bg-dark: #0a0b10;
+            --card-bg: #161b22;
+            --text-gray: #8b949e;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a2332 0%, #0a0b10 100%);
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Grade de Ferramentas */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.1);
+        }
+
+        .tool-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .tool-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            background: rgba(0, 255, 65, 0.1);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .btn-access {
+            display: inline-block;
+            margin-top: 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* Efeito de Scanline (Opcional - Estilo Hacker) */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999;
+            pointer-events: none;
+            background-size: 100% 4px, 3px 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ferra<span>mentas</span></h1>
+        <p style="color: var(--text-gray)">Repositório de ferramentas para análise e pentest.</p>
+    </header>
+
+    <div class="container">
+        <div class="tools-grid">
+            <div class="tool-card">
+                <span class="badge">Reconhecimento</span>
+                <h3>Nmap</h3>
+                <p>O "canivete suíço" do escaneamento de rede. Essencial para descobrir portas abertas e serviços ativos.</p>
+                <a href="#" class="btn-access">Ver Documentação ></a>
+            </div>
+
+            <div class="tool-card">
+                <span class="badge">Interceptação</span>
+                <h3>Burp Suite</h3>
+                <p>Plataforma líder para testes de segurança em aplicações web. Atua como um proxy entre o browser e o servidor.</p>
+                <a href="#" class="btn-access">Ver Documentação ></a>
+            </div>
+
+            <div class="tool-card">
+                <span class="badge">Exploração</span>
+                <h3>Metasploit</h3>
+                <p>Framework poderoso para desenvolver, testar e executar exploits contra máquinas remotas.</p>
+                <a href="#" class="btn-access">Ver Documentação ></a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
